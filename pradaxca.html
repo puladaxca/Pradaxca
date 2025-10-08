@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+
+        h1 {
+            color: #ff77aa;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: #ff77aa;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 60px;
+        }
+
+        .btn:hover {
+            background-color: #ff99cc;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0;
+            transform: scale(0.1);
+            transition: transform 0.5s, opacity 0.5s;
+        }
+
+        .btn:hover::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: sparkle 0.6s ease-out;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Responsif */
+        @media (max-width: 1024px) {
+            .buttons-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .buttons-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Portfolio Links 💖</h1>
+            <p class="subtitle">Kumpulan 50 link portfolio menarik</p>
+        </header>
+        
+        <main>
+            <div class="buttons-grid" id="buttonsContainer">
+                <!-- Tombol akan di-generate dengan JavaScript -->
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2023 Portfolio Links | Dibuat dengan ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        // Array 50 link dummy
+        const links = [
+            "https://example.com/1", "https://example.com/2", "https://example.com/3", "https://example.com/4", "https://example.com/5",
+            "https://example.com/6", "https://example.com/7", "https://example.com/8", "https://example.com/9", "https://example.com/10",
+            "https://example.com/11", "https://example.com/12", "https://example.com/13", "https://example.com/14", "https://example.com/15",
+            "https://example.com/16", "https://example.com/17", "https://example.com/18", "https://example.com/19", "https://example.com/20",
+            "https://example.com/21", "https://example.com/22", "https://example.com/23", "https://example.com/24", "https://example.com/25",
+            "https://example.com/26", "https://example.com/27", "https://example.com/28", "https://example.com/29", "https://example.com/30",
+            "https://example.com/31", "https://example.com/32", "https://example.com/33", "https://example.com/34", "https://example.com/35",
+            "https://example.com/36", "https://example.com/37", "https://example.com/38", "https://example.com/39", "https://example.com/40",
+            "https://example.com/41", "https://example.com/42", "https://example.com/43", "https://example.com/44", "https://example.com/45",
+            "https://example.com/46", "https://example.com/47", "https://example.com/48", "https://example.com/49", "https://example.com/50"
+        ];
+
+        // Ambil container untuk tombol
+        const buttonsContainer = document.getElementById('buttonsContainer');
+
+        // Fungsi untuk membuat efek sparkle
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            
+            // Hapus elemen setelah animasi selesai
+            setTimeout(() => {
+                sparkle.remove();
+            }, 600);
+        }
+
+        // Loop untuk membuat 50 tombol
+        links.forEach((link, index) => {
+            // Buat elemen tombol
+            const button = document.createElement('button');
+            button.classList.add('btn');
+            button.textContent = `Link ${index + 1}`;
+            
+            // Tambahkan delay animasi untuk efek cascade
+            button.style.animationDelay = `${index * 0.05}s`;
+            
+            // Tambahkan event listener untuk klik
+            button.addEventListener('click', () => {
+                // Buka link di tab baru dengan atribut keamanan
+                window.open(link, '_blank', 'noopener,noreferrer');
+            });
+            
+            // Tambahkan event listener untuk efek sparkle saat hover
+            button.addEventListener('mouseenter', (e) => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                createSparkle(x, y);
+            });
+            
+            // Tambahkan tombol ke container
+            buttonsContainer.appendChild(button);
+        });
+    </script>
+</body>
+</html>
